@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceGallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1 class="logo">Face<em>Gallery</em></h1>
+      <div class="stats" id="stats">
+        <span class="stat"><span id="stat-photos">—</span> fotos</span>
+        <span class="stat"><span id="stat-faces">—</span> rostros</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-view="all" onclick="setView('all')">
+        <span class="nav-icon">⬜</span> Todas las fotos
+      </button>
+      <button class="nav-btn" data-view="folders" onclick="setView('folders')">
+        <span class="nav-icon">📁</span> Por carpeta
+      </button>
+      <button class="nav-btn" data-view="faces" onclick="setView('faces')">
+        <span class="nav-icon">👤</span> Por persona
+      </button>
+    </nav>
+
+    <!-- Panel carpetas -->
+    <div class="sidebar-panel" id="panel-folders" style="display:none">
+      <p class="panel-title">Carpetas</p>
+      <ul id="folder-list"></ul>
+    </div>
+
+    <!-- Panel personas -->
+    <div class="sidebar-panel" id="panel-faces" style="display:none">
+      <p class="panel-title">Personas</p>
+      <label class="exclusive-check">
+        <input type="checkbox" id="exclusive-mode" onchange="loadPhotos()" />
+        Solo ellos
+      </label>
+      <div class="add-person">
+        <input type="text" id="new-person-name" placeholder="Nombre nuevo…" />
+        <button onclick="addPerson()">+</button>
+      </div>
+      <ul id="people-list"></ul>
+    </div>
+
+    <!-- Filtros de fecha -->
+    <div class="sidebar-panel" id="panel-dates">
+      <p class="panel-title">Fecha</p>
+      <label>Desde <input type="date" id="date-from" onchange="applyFilters()" /></label>
+      <label>Hasta <input type="date" id="date-to"   onchange="applyFilters()" /></label>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <span class="topbar-title" id="topbar-title">Todas las fotos</span>
+      <span class="topbar-count" id="topbar-count"></span>
+    </header>
+
+    <div class="gallery" id="gallery"></div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <!-- MODAL visor -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-prev" onclick="navigatePhoto(-1)">‹</button>
+      <button class="modal-next" onclick="navigatePhoto(1)">›</button>
+      <div class="modal-img-wrap">
+        <img id="modal-img" src="" alt="" />
+        <div id="face-boxes"></div>
+      </div>
+      <div class="modal-info">
+        <p class="modal-filename" id="modal-filename"></p>
+        <p class="modal-date"     id="modal-date"></p>
+        <div class="modal-faces"  id="modal-faces"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
